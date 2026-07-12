@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Galería ❤️</title>
+    <link rel="stylesheet" href="galeria.css">
+    <style>
+        body { background-color: #fff5f5; }
+        nav {  background: white;  border-radius: 5px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        nav a { text-decoration: none; color: #ff4d6d; font-weight: bold; }
+        section { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    </style>
+</head>
+
+<header>
+    <div class="cont_header">
+        <img src="img/img_menu.png" alt="menu de hamburguesa" id="boton-menu" class="menu" style="cursor: pointer;"> 
+<!-- El menú desplegable con tus enlaces -->
+<nav id="menu-desplegable" class="menu-navegacion">
+    <div class="elemento-menu">
+        <a href="index.html">
+            Inicio<img src="img/home.png" alt="">
+        </a>
+        
+    </div>
+    <div class="elemento-menu">
+        <a href="galeria.html">Galería <img id="imgcamara" src="img/camara.png" alt=""></a>
+    </div>
+    <div class="elemento-menu">
+        <a href="canciones.html">Fonoteca <img id="imgfonoteca" src="img/imgfonoteca.png" alt=""></a>
+    </div>
+    <div class="elemento-menu">
+        <a href="subirfoto.html">Subir <img id="imgsubir" src="img/imgsubir.png" alt=""></a>
+    </div>
+    <div class="elemento-menu">
+        <a href="sugerircancion.html">Sugerir<img id="imgsubircancion" src="img/subircancion.png" alt=""></a>
+    </div>
+</nav>
+    </div>
+</header>
+<body>
+
+    <nav>
+        <h3>¿No ves ningun recuerdo?</h3>
+        <p>Prueba subiendo uno primero</p>
+        <a href="subirfoto.html">➕ Subir Foto</a>
+    </nav>
+
+    <header>
+        <h1>Nuestros Recuerdos 📸</h1>
+    </header>
+
+    <section id="seccion-fotos">
+        <!-- Tu app.js buscará este div vacío y lo llenará -->
+        <div id="galeria-recuerdos"></div>
+    </section>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

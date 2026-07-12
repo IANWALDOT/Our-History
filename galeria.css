@@ -1,0 +1,103 @@
+header img{
+    margin: 10px;
+    margin-top: 10px; 
+    width: 35px;
+    height: 28px;
+    margin-left: 10px;
+}
+
+.cont_header {
+  display: flex;       /* Esto es lo que pone todo uno al lado del otro */
+  gap: 90px;           /* Crea un espacio de 20px entre cada cosa (opcional pero muy útil) */
+}
+
+
+/* Estilo de tu imagen de menú para que actúe como botón */
+.icono-menu {
+    width: 40px; /* Ajusta el tamaño a tu gusto */
+    height: auto;
+    cursor: pointer;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000; /* Para que siempre quede por encima de todo */
+    transition: transform 0.3s ease;
+}
+
+.menu{
+  z-index: 1000;
+}
+
+/* Estado del menú cuando está escondido */
+.menu-navegacion {
+    position: fixed;
+    top: 0;
+    left: -250px; /* Lo saca por completo del lado derecho de la pantalla */
+    width: 150px;
+    height: 100vh;
+    background-color: #766dee; /* El color rosita que ya usabas */
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    padding-top: 60px; /* Espacio para que no choque con el icono */
+    gap: 20px;
+    transition: left 0.3s ease; /* Hace que se deslice suavemente */
+    z-index: 999;
+    border-right: solid 1px;
+    border-color: white;
+}
+
+.elemento-menu{
+  margin-left: 5px;
+  margin-right: 5px;
+  background-color: #410d6b;
+  border-radius: 5px;
+  height: 55px;
+  border: solid 1px;
+  border-color: white;
+}
+
+/* Clase mágica que agregaremos con JS para mostrar el menú */
+.menu-navegacion.activo {
+    left: 0; /* Lo regresa a la pantalla */
+}
+
+/* Estilo para los enlaces de tus páginas */
+.menu-navegacion a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 0px 5px;
+    transition: background 0.2s;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 55px;
+}
+
+#imgcamara{
+  width: 30px;
+}
+
+#imgsubir{
+  height: 37px
+}
+
+#imgsubircancion{
+  height: 35px
+}
+
+#imgfonoteca{
+  width: 35px;
+  height: 37px;
+}
+
+.menu-navegacion a:hover {
+    background-color: #b35de6;
+    border: solid 1px;
+    border-radius: 5px;
+    height: 55px;
+}
+
+#imgfonoteca{
+  height: 35px;
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Música 🎧</title>
+    <style>
+        body { background-color: #fff5f5; }
+        nav {  background: white;  border-radius: 5px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        nav a { text-decoration: none; color: #ff4d6d; font-weight: bold; }
+    </style>
+    <link rel="stylesheet" href="canciones.css">
+</head>
+
+<header>
+    <div class="cont_header">
+        <img src="img/img_menu.png" alt="menu de hamburguesa" id="boton-menu" class="menu" style="cursor: pointer;"> 
+<!-- El menú desplegable con tus enlaces -->
+<nav id="menu-desplegable" class="menu-navegacion">
+    <div class="elemento-menu">
+        <a href="index.html">
+            Inicio<img src="img/home.png" alt="">
+        </a>
+        
+    </div>
+    <div class="elemento-menu">
+        <a href="galeria.html">Galería <img id="imgcamara" src="img/camara.png" alt=""></a>
+    </div>
+    <div class="elemento-menu">
+        <a href="canciones.html">Fonoteca <img id="imgfonoteca" src="img/imgfonoteca.png" alt=""></a>
+    </div>
+    <div class="elemento-menu">
+        <a href="subirfoto.html">Subir <img id="imgsubir" src="img/imgsubir.png" alt=""></a>
+    </div>
+    <div class="elemento-menu">
+        <a href="sugerircancion.html">Sugerir<img id="imgsubircancion" src="img/subircancion.png" alt=""></a>
+    </div>
+</nav>
+    </div>
+</header>
+
+<body>
+
+    <nav>
+        <h3>¿No ves ninguna cancion?</h3>
+        <p>Prueba sugiriendo una... Prometo agregarla pronto</p>
+        <a href="sugerircancion.html">🎵 Sugerir Canción</a>
+    </nav>
+
+    <header>
+        <h1 style="color: rgb(255, 152, 229);">Nuestra Playlist 🎧</h1>
+        <p style="margin-left: 10px; font-weight: bold;">Las canciones que nos definen.</p>
+    </header>
+
+    <audio id="cancion-novia" src="music/suiza.mp3"></audio>
+
+    <div class="reproductor-box">
+        <p class="track-title">♡ Suiza - Calle 24 ♡</p>
+        <p>¿porque esta cancion?</p>
+        <p>Pienso que con esta cancion comenzo todo, cuando me comenzaste a gustar cada que la escuchaba pensaba en ti y aun lo hago.</p>
+        <button id="btn-play" onclick="controlarMusica()">▶ Reproducir </button>
+    </div>
+
+<script>
+    const musica = document.getElementById('cancion-novia');
+    const boton = document.getElementById('btn-play');
+    const cajaTexto = document.getElementById('contenedor-texto');
+
+    function controlarMusica() {
+        if (musica.paused) {
+            musica.play();
+            boton.innerHTML = "⏸️ Pausar";
+            boton.classList.add('playing');
+        } else {
+            musica.pause();
+            boton.innerHTML = "▶️ Reproducir";
+            boton.classList.remove('playing');
+        }
+    }
+
+    // --- TRANSFERENCIA DE SCROLL DE INERCIA ---
+    let inicioY = 0;
+
+    cajaTexto.addEventListener('touchstart', (e) => {
+        inicioY = e.touches[0].pageY;
+    }, { passive: true });
+
+    cajaTexto.addEventListener('touchmove', (e) => {
+        const actualY = e.touches[0].pageY;
+        const deltaY = inicioY - actualY; // Cuántos píxeles arrastra el dedo
+        
+        const scrollInterno = cajaTexto.scrollTop;
+        const maxScrollInterno = cajaTexto.scrollHeight - cajaTexto.clientHeight;
+
+        // Si arrastra para bajar la página pero el contenedor de texto ya llegó al fondo
+        if (deltaY > 0 && scrollInterno >= maxScrollInterno - 1) {
+            window.scrollBy(0, deltaY * 0.4); // Mueve la página principal directamente
+        }
+        // Si arrastra para subir la página pero el contenedor de texto ya llegó al inicio
+        else if (deltaY < 0 && scrollInterno <= 1) {
+            window.scrollBy(0, deltaY * 0.4); // Sube la página principal directamente
+        }
+    }, { passive: true });
+</script>
+
+
+
+
+
+
+
+<script>
+const botonMenu = document.getElementById('boton-menu');
+const menuDesplegable = document.getElementById('menu-desplegable');
+
+// Escuchamos el clic en la imagen del menú
+botonMenu.addEventListener('click', () => {
+    // toggle pone la clase si no está, y la quita si ya está puesta
+    menuDesplegable.classList.toggle('activo');
+    
+    // Opcional: Un pequeño efecto de rotación a la imagen al abrirse
+    botonMenu.style.transform = menuDesplegable.classList.contains('activo') 
+        ? 'rotate(180deg)' 
+        : 'rotate(0deg)';
+});
+</script>
+
+</body>
+</html>

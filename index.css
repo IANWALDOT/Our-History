@@ -1,0 +1,282 @@
+/*ANIMACION DEL FONDO PARA CAMBIO DE COLOR ESCALAS DE MORADO-AZUL*/
+body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+
+            /* TONOS DE MORADO-AZUL
+                1. #12072B (Morado noche ultra oscuro)
+                2. #2A0845 (Morado obispo rico)
+                3. #4B0082 (Índigo/Violeta puro)
+                4. #6A0DAD (Morado neón/vibrante)
+                5. #8A2BE2 (Azul violeta eléctrico)
+                6. #A32CC4 (Orquídea brillante)
+                7. #D1A3FF (Lila pastel suave)
+                8. #1A0033 (Morado base para cerrar el ciclo)
+            */
+            background: linear-gradient(
+                105deg, 
+                #3e12a5, 
+                #410d6b, 
+                #4B0082, 
+                #6A0DAD, 
+                #8A2BE2, 
+                #c12de6, 
+                #ff75ca, 
+                #3b078d
+            );
+            
+            /* Ampliamos el tamaño a 600% para que el viaje entre los 8 colores sea suave */
+            background-size: 600% 600%;
+            
+            /* Subí el tiempo a 20 segundos para que no parpadee rápido y se disfruten los tonos */
+            animation: viajeDeColor 30s ease infinite;
+        }
+
+        /* ANIMACIÓN EN 4 ETAPAS PARA MOVER EL DEGRADADO EN X e Y */
+        @keyframes viajeDeColor {
+            0% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 50% 100%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            75% {
+                background-position: 50% 0%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        #title{
+    color: white;
+    font-size: 2rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+header img{
+    margin: 10px;
+    margin-top: 10px; 
+    width: 35px;
+    height: 28px;
+    margin-left: 10px;
+}
+
+header h1{
+    margin: 10px;
+    margin-top: 10px;
+    color: white;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.cont_header {
+  display: flex;       /* Esto es lo que pone todo uno al lado del otro */
+  gap: 90px;           /* Crea un espacio de 20px entre cada cosa (opcional pero muy útil) */
+}
+
+
+.intro{
+    border: solid 2px white;
+    border-radius: 10px;
+    margin: 1rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.intro p{
+    color: rgb(255, 255, 255);
+    margin: 10px;
+    
+}
+
+/* Contenedor principal con perspectiva */
+.book-container {
+  perspective: 1200px;
+  width: 300px;
+  height: 400px;
+  margin: 50px auto;
+}
+
+:root {
+  --bg-color: #fcfaf2;
+  --book-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.book-container {
+  perspective: 1500px;
+  width: 350px;
+  height: 450px;
+  margin: 50px auto;
+}
+
+.book {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+}
+
+/* Estilo de las hojas */
+.leaf {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+  z-index: 3;
+}
+
+/* Estilo común de las páginas (caras de las hojas) */
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 0 10px 10px 0;
+  backface-visibility: hidden; /* Crucial para no ver el texto al revés */
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset -5px 0 10px rgba(0,0,0,0.05);
+}
+
+.page.front {
+  background: var(--bg-color);
+  z-index: 2;
+}
+
+.page.back {
+  background: var(--bg-color);
+  transform: rotateY(180deg); /* El reverso mira hacia atrás */
+  z-index: 1;
+  border-right: 2px solid #ddd;
+}
+
+/* Portada (Degradado intacto) */
+.page.cover {
+  background: var(--book-gradient);
+  color: white;
+  justify-content: center;
+  align-items: center;
+  border-left: 5px solid #4a2f6a;
+}
+
+/* Clases de estado para la animación */
+.leaf.flipped {
+  transform: rotateY(-155deg);
+}
+
+/* Control de profundidad para que las hojas se apilen correctamente al abrirse */
+/* Control de profundidad para 4 hojas */
+#leaf1 { z-index: 4; }
+#leaf2 { z-index: 3; }
+#leaf3 { z-index: 2; }
+#leaf4 { z-index: 1; } /* La nueva hoja va hasta atrás */
+
+#leaf1.flipped { z-index: 1; }
+#leaf2.flipped { z-index: 2; }
+#leaf3.flipped { z-index: 3; }
+#leaf4.flipped { z-index: 4; }
+
+/* Estilo de tu imagen de menú para que actúe como botón */
+.icono-menu {
+    width: 40px; /* Ajusta el tamaño a tu gusto */
+    height: auto;
+    cursor: pointer;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000; /* Para que siempre quede por encima de todo */
+    transition: transform 0.3s ease;
+}
+
+.menu{
+  z-index: 1000;
+}
+
+/* Estado del menú cuando está escondido */
+.menu-navegacion {
+    position: fixed;
+    top: 0;
+    left: -250px; /* Lo saca por completo del lado derecho de la pantalla */
+    width: 150px;
+    height: 100vh;
+    background-color: #766dee; /* El color rosita que ya usabas */
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    padding-top: 60px; /* Espacio para que no choque con el icono */
+    gap: 20px;
+    transition: left 0.3s ease; /* Hace que se deslice suavemente */
+    z-index: 999;
+    border-right: solid 1px;
+    border-color: white;
+}
+
+.elemento-menu{
+  margin-left: 5px;
+  margin-right: 5px;
+  background-color: #410d6b;
+  border-radius: 5px;
+  height: 55px;
+  border: solid 1px;
+  border-color: white;
+}
+
+/* Clase mágica que agregaremos con JS para mostrar el menú */
+.menu-navegacion.activo {
+    left: 0; /* Lo regresa a la pantalla */
+}
+
+/* Estilo para los enlaces de tus páginas */
+.menu-navegacion a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 0px 5px;
+    transition: background 0.2s;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 55px;
+}
+
+#imgcamara{
+  width: 30px;
+}
+
+#imgsubir{
+  height: 37px
+}
+
+#imgsubircancion{
+  height: 35px
+}
+
+#imgfonoteca{
+  width: 35px;
+  height: 37px;
+}
+
+.menu-navegacion a:hover {
+    background-color: #b35de6;
+    border: solid 1px;
+    border-radius: 5px;
+    height: 55px;
+}
+
+#imgfonoteca{
+  height: 35px;
+}

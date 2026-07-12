@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugerir Canción 🎵</title>
+    
+    <!-- Librería EmailJS SOLAMENTE en la página donde se usa -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init("AoZCfeJWxn0Kmes0p");
+        })();
+    </script>
+
+    <style>
+        body { background-color: #fff5f5; }
+        nav {  background: white;  border-radius: 5px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        nav a { text-decoration: none; color: #ff4d6d; font-weight: bold; }
+        section { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        form { display: flex; flex-direction: column; gap: 10px; }
+        textarea, input[type="text"] { padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        button { background: #ff4d6d; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    </style>
+
+    <link rel="stylesheet" href="galeria.css">
+</head>
+
+<header>
+    <div class="cont_header">
+        <img src="img/img_menu.png" alt="menu de hamburguesa" id="boton-menu" class="menu" style="cursor: pointer;"> 
+<!-- El menú desplegable con tus enlaces -->
+<nav id="menu-desplegable" class="menu-navegacion">
+    <div class="elemento-menu">
+        <a href="index.html">
+            Inicio<img src="img/home.png" alt="">
+        </a>
+        
+    </div>
+    <div class="elemento-menu">
+        <a href="galeria.html">Galería <img id="imgcamara" src="img/camara.png" alt=""></a>
+    </div>
+    <div class="elemento-menu">
+        <a href="canciones.html">Fonoteca <img id="imgfonoteca" src="img/imgfonoteca.png" alt=""></a>
+    </div>
+    <div class="elemento-menu">
+        <a href="subirfoto.html">Subir <img id="imgsubir" src="img/imgsubir.png" alt=""></a>
+    </div>
+    <div class="elemento-menu">
+        <a href="sugerircancion.html">Sugerir<img id="imgsubircancion" src="img/subircancion.png" alt=""></a>
+    </div>
+</nav>
+    </div>
+</header>
+
+<body>
+
+
+    <nav>
+        <h3>¿Donde estan nuestras canciones?</h3>
+        <p>Prueba en la parte de "Fonoteca"</p>
+        <a href="canciones.html">🎧 Nuestra Playlist</a>
+    </nav>
+
+    <header>
+        <h1>¿Quieres sugerir una canción? 🎵</h1>
+        <p>Escribe el nombre o link y lo añadiré a nuestro espacio.</p>
+    </header>
+
+    <section id="seccion-canciones">
+        <form id="formulario-cancion">
+            <label>Nombre de la canción o enlace:</label>
+            <input type="text" id="cancion-nombre" placeholder="Ej: Perfect - Ed Sheeran o link de Spotify" required>
+            
+            <label>Mensaje o dedicatoria:</label>
+            <textarea id="cancion-mensaje" placeholder="¿Por qué me dedicas esta canción?..." rows="2" required></textarea>
+            
+            <button type="submit">Enviar sugerencia por correo 💌</button>
+        </form>
+    </section>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

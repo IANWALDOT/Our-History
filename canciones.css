@@ -1,0 +1,380 @@
+        #title{
+    color: white;
+    font-size: 2rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+header img{
+    margin: 10px;
+    margin-top: 10px; 
+    width: 35px;
+    height: 28px;
+    margin-left: 10px;
+}
+
+header h1{
+    margin: 10px;
+    margin-top: 10px;
+    color: white;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.cont_header {
+  display: flex;       /* Esto es lo que pone todo uno al lado del otro */
+  gap: 90px;           /* Crea un espacio de 20px entre cada cosa (opcional pero muy útil) */
+}
+
+
+.intro{
+    border: solid 2px white;
+    border-radius: 10px;
+    margin: 1rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.intro p{
+    color: rgb(255, 255, 255);
+    margin: 10px;
+    
+}
+
+/* Contenedor principal con perspectiva */
+.book-container {
+  perspective: 1200px;
+  width: 300px;
+  height: 400px;
+  margin: 50px auto;
+}
+
+:root {
+  --bg-color: #fcfaf2;
+  --book-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.book-container {
+  perspective: 1500px;
+  width: 350px;
+  height: 450px;
+  margin: 50px auto;
+}
+
+.book {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+}
+
+/* Estilo de las hojas */
+.leaf {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+  z-index: 3;
+}
+
+/* Estilo común de las páginas (caras de las hojas) */
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 0 10px 10px 0;
+  backface-visibility: hidden; /* Crucial para no ver el texto al revés */
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset -5px 0 10px rgba(0,0,0,0.05);
+}
+
+.page.front {
+  background: var(--bg-color);
+  z-index: 2;
+}
+
+.page.back {
+  background: var(--bg-color);
+  transform: rotateY(180deg); /* El reverso mira hacia atrás */
+  z-index: 1;
+  border-right: 2px solid #ddd;
+}
+
+/* Portada (Degradado intacto) */
+.page.cover {
+  background: var(--book-gradient);
+  color: white;
+  justify-content: center;
+  align-items: center;
+  border-left: 5px solid #4a2f6a;
+}
+
+/* Clases de estado para la animación */
+.leaf.flipped {
+  transform: rotateY(-155deg);
+}
+
+/* Control de profundidad para que las hojas se apilen correctamente al abrirse */
+/* Control de profundidad para 4 hojas */
+#leaf1 { z-index: 4; }
+#leaf2 { z-index: 3; }
+#leaf3 { z-index: 2; }
+#leaf4 { z-index: 1; } /* La nueva hoja va hasta atrás */
+
+#leaf1.flipped { z-index: 1; }
+#leaf2.flipped { z-index: 2; }
+#leaf3.flipped { z-index: 3; }
+#leaf4.flipped { z-index: 4; }
+
+/* Estilo de tu imagen de menú para que actúe como botón */
+.icono-menu {
+    width: 40px; /* Ajusta el tamaño a tu gusto */
+    height: auto;
+    cursor: pointer;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000; /* Para que siempre quede por encima de todo */
+    transition: transform 0.3s ease;
+}
+
+.menu{
+  z-index: 1000;
+}
+
+/* Estado del menú cuando está escondido */
+.menu-navegacion {
+    position: fixed;
+    top: 0;
+    left: -250px; /* Lo saca por completo del lado derecho de la pantalla */
+    width: 150px;
+    height: 100vh;
+    background-color: #766dee; /* El color rosita que ya usabas */
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    padding-top: 60px; /* Espacio para que no choque con el icono */
+    gap: 20px;
+    transition: left 0.3s ease; /* Hace que se deslice suavemente */
+    z-index: 999;
+    border-right: solid 1px;
+    border-color: white;
+}
+
+.elemento-menu{
+  margin-left: 5px;
+  margin-right: 5px;
+  background-color: #410d6b;
+  border-radius: 5px;
+  height: 55px;
+  border: solid 1px;
+  border-color: white;
+}
+
+/* Clase mágica que agregaremos con JS para mostrar el menú */
+.menu-navegacion.activo {
+    left: 0; /* Lo regresa a la pantalla */
+}
+
+/* Estilo para los enlaces de tus páginas */
+.menu-navegacion a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 0px 5px;
+    transition: background 0.2s;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 55px;
+}
+
+#imgcamara{
+  width: 30px;
+}
+
+#imgsubir{
+  height: 37px
+}
+
+#imgsubircancion{
+  height: 35px
+}
+
+#imgfonoteca{
+  width: 35px;
+  height: 37px;
+}
+
+.menu-navegacion a:hover {
+    background-color: #b35de6;
+    border: solid 1px;
+    border-radius: 5px;
+    height: 55px;
+}
+
+#imgfonoteca{
+  height: 35px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- CAPA 1: EL FONDO BORROSO --- */
+.fondo-borroso {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(say_and_me.jpg);
+    background-repeat: no-repeat; 
+    background-position: center center; 
+    background-size: cover; 
+    filter: blur(6px); 
+    transform: scale(1.1); 
+    z-index: -2; 
+}
+
+/* --- CAPA 2: EL FILTRO OSCURO --- */
+.capa-oscura {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45); 
+    z-index: -1; 
+}
+
+/* --- CAPA 3: TU CONTENEDOR CON SCROLL INTACTO --- */
+.contenido-principal {
+    position: relative;
+    z-index: 1;
+    margin: 1rem auto; 
+    margin-left: 1.2rem; 
+    border-radius: 10px;
+    width: 90%;
+    height: 25rem; /* Tus 25rem exactas de alto */
+    border: solid 1px white;
+    box-sizing: border-box;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; 
+    overflow-y: auto;             
+
+    /* Evita que el contenedor principal afecte o se entere del scroll de la página de fondo */
+    overscroll-behavior-y: auto;
+    -webkit-overflow-scrolling: touch; 
+}
+
+/* Estilo para el título de Say */
+#bienvenida {
+    font-family: 'Parisienne', cursive;
+    font-size: 3.2rem;
+    margin-bottom: 15px;
+    margin-top: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6); 
+}
+
+/* Estilo para tu dedicatoria justificada */
+#texto {
+    font-family: 'Courier New', Courier, monospace; 
+    font-size: 1.1rem;
+    font-weight: normal; 
+    line-height: 1.6;
+    text-align: justify;
+    width: 100%;
+    margin: 0; 
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* CONTENEDOR DE TU IMAGEN */
+.contenedor_img {
+    margin: 1rem auto;
+    margin-left: 1.2rem;
+    border-radius: 10px;
+    width: 90%;
+    height: 30rem;
+    border: solid 5px white;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.contenedor_img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+/* --- ESTILOS DEL REPRODUCTOR DE MÚSICA --- */
+.reproductor-box {
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(10px);          
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;                  
+    padding: 20px;
+    width: 85%;
+    max-width: 320px;                     
+    margin: 30px auto 10px auto;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.track-title {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+#btn-play {
+    background-color: #fff;               
+    color: #333;
+    border: none;
+    border-radius: 50px;                  
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;            
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+#btn-play.playing {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid white;
+}
+
+#btn-play:active {
+    transform: scale(0.95);               
+}
