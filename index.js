@@ -41,3 +41,23 @@ botonMenu.addEventListener('click', () => {
         ? 'rotate(180deg)' 
         : 'rotate(0deg)';
 });
+
+
+// 1. Inicializamos EmailJS
+(function() {
+    emailjs.init("AoZCfeJWxn0Kmes0p"); 
+})();
+
+// 2. Nueva alerta de ingreso
+window.addEventListener('load', () => {
+    // Nota: El ID de tu plantilla está en la URL de la imagen que me pasaste: g0rtenu
+    emailjs.send("ianwld2227", "template_zoaxmyh", {
+        message: "Aviso de ingreso" // Enviamos al menos un campo vacío para activar la plantilla
+    })
+    .then((response) => {
+        console.log("¡Éxito!", response.status, response.text);
+    })
+    .catch((error) => {
+        console.error("Error al enviar:", error);
+    });
+});
