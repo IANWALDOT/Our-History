@@ -10,32 +10,57 @@
         nav a { text-decoration: none; color: #ff4d6d; font-weight: bold; }
     </style>
     <link rel="stylesheet" href="canciones.css">
+    <style>
+        /* Adaptamos tu estilo de #btn-play para que funcione como clase y aplique a ambos botones idéntico */
+        .btn-play {
+            background-color: #fff;              
+            color: #333;
+            border: none;
+            border-radius: 50px;                     
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;            
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-play.playing {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid white;
+        }
+
+        .btn-play:active {
+            transform: scale(0.95);               
+        }
+    </style>
 </head>
 
 <header>
     <div class="cont_header">
         <img src="img/img_menu.png" alt="menu de hamburguesa" id="boton-menu" class="menu" style="cursor: pointer;"> 
-<!-- El menú desplegable con tus enlaces -->
-<nav id="menu-desplegable" class="menu-navegacion">
-    <div class="elemento-menu">
-        <a href="index.html">
-            Inicio<img src="img/home.png" alt="">
-        </a>
-        
-    </div>
-    <div class="elemento-menu">
-        <a href="galeria.html">Galería <img id="imgcamara" src="img/camara.png" alt=""></a>
-    </div>
-    <div class="elemento-menu">
-        <a href="canciones.html">Fonoteca <img id="imgfonoteca" src="img/imgfonoteca.png" alt=""></a>
-    </div>
-    <div class="elemento-menu">
-        <a href="subirfoto.html">Subir <img id="imgsubir" src="img/imgsubir.png" alt=""></a>
-    </div>
-    <div class="elemento-menu">
-        <a href="sugerircancion.html">Sugerir<img id="imgsubircancion" src="img/subircancion.png" alt=""></a>
-    </div>
-</nav>
+        <!-- El menú desplegable con tus enlaces -->
+        <nav id="menu-desplegable" class="menu-navegacion">
+            <div class="elemento-menu">
+                <a href="index.html">
+                    Inicio<img src="img/home.png" alt="">
+                </a>
+            </div>
+            <div class="elemento-menu">
+                <a href="galeria.html">Galería <img id="imgcamara" src="img/camara.png" alt=""></a>
+            </div>
+            <div class="elemento-menu">
+                <a href="canciones.html">Fonoteca <img id="imgfonoteca" src="img/imgfonoteca.png" alt=""></a>
+            </div>
+            <div class="elemento-menu">
+                <a href="subirfoto.html">Subir <img id="imgsubir" src="img/imgsubir.png" alt=""></a>
+            </div>
+            <div class="elemento-menu">
+                <a href="sugerircancion.html">Sugerir<img id="imgsubircancion" src="img/subircancion.png" alt=""></a>
+            </div>
+        </nav>
     </div>
 </header>
 
@@ -52,73 +77,64 @@
         <p style="margin-left: 10px; font-weight: bold;">Las canciones que nos definen.</p>
     </header>
 
-    <audio id="cancion-novia" src="music/suiza.mp3"></audio>
+    <!-- Reproductor 1: Suiza -->
+    <audio id="cancion-1" src="music/suiza.mp3"></audio>
 
     <div class="reproductor-box">
         <p class="track-title">♡ Suiza - Calle 24 ♡</p>
         <p>¿porque esta cancion?</p>
         <p>Pienso que con esta cancion comenzo todo, cuando me comenzaste a gustar cada que la escuchaba pensaba en ti y aun lo hago.</p>
-        <button id="btn-play" onclick="controlarMusica()">▶ Reproducir </button>
+        <button id="btn-play-1" class="btn-play" onclick="controlarMusica(1)">▶ Reproducir </button>
+    </div>
+
+    <!-- Reproductor 2: Jorge Cuellar -->
+    <audio id="cancion-2" src="music/Jorge Cuellar - Amor de papel.mp3"></audio>
+
+    <div class="reproductor-box">
+        <p class="track-title">♡ Amor de Papel - Jorge Cuellar ♡</p>
+        <p>¿porque esta cancion?</p>
+        <p>Cada que escucho esta cancion me llegan todos los recuerdos bonitos que tengo desde que inicio todo.
+            <br><span style="display:block; margin-top:5px;">-Say</span>
+        </p>
+        <button id="btn-play-2" class="btn-play" onclick="controlarMusica(2)">▶ Reproducir </button>
     </div>
 
 <script>
-    const musica = document.getElementById('cancion-novia');
-    const boton = document.getElementById('btn-play');
-    const cajaTexto = document.getElementById('contenedor-texto');
+    function controlarMusica(numero) {
+        const musica = document.getElementById('cancion-' + numero);
+        const boton = document.getElementById('btn-play-' + numero);
 
-    function controlarMusica() {
+        // Pausa la otra canción automáticamente si está sonando
+        for (let i = 1; i <= 2; i++) {
+            if (i !== numero) {
+                const otraMusica = document.getElementById('cancion-' + i);
+                const otroBoton = document.getElementById('btn-play-' + i);
+                if (otraMusica && !otraMusica.paused) {
+                    otraMusica.pause();
+                    otroBoton.innerHTML = "▶ Reproducir";
+                    otroBoton.classList.remove('playing');
+                }
+            }
+        }
+
         if (musica.paused) {
             musica.play();
             boton.innerHTML = "⏸️ Pausar";
             boton.classList.add('playing');
         } else {
             musica.pause();
-            boton.innerHTML = "▶️ Reproducir";
+            boton.innerHTML = "▶ Reproducir";
             boton.classList.remove('playing');
         }
     }
-
-    // --- TRANSFERENCIA DE SCROLL DE INERCIA ---
-    let inicioY = 0;
-
-    cajaTexto.addEventListener('touchstart', (e) => {
-        inicioY = e.touches[0].pageY;
-    }, { passive: true });
-
-    cajaTexto.addEventListener('touchmove', (e) => {
-        const actualY = e.touches[0].pageY;
-        const deltaY = inicioY - actualY; // Cuántos píxeles arrastra el dedo
-        
-        const scrollInterno = cajaTexto.scrollTop;
-        const maxScrollInterno = cajaTexto.scrollHeight - cajaTexto.clientHeight;
-
-        // Si arrastra para bajar la página pero el contenedor de texto ya llegó al fondo
-        if (deltaY > 0 && scrollInterno >= maxScrollInterno - 1) {
-            window.scrollBy(0, deltaY * 0.4); // Mueve la página principal directamente
-        }
-        // Si arrastra para subir la página pero el contenedor de texto ya llegó al inicio
-        else if (deltaY < 0 && scrollInterno <= 1) {
-            window.scrollBy(0, deltaY * 0.4); // Sube la página principal directamente
-        }
-    }, { passive: true });
 </script>
-
-
-
-
-
-
 
 <script>
 const botonMenu = document.getElementById('boton-menu');
 const menuDesplegable = document.getElementById('menu-desplegable');
 
-// Escuchamos el clic en la imagen del menú
 botonMenu.addEventListener('click', () => {
-    // toggle pone la clase si no está, y la quita si ya está puesta
     menuDesplegable.classList.toggle('activo');
-    
-    // Opcional: Un pequeño efecto de rotación a la imagen al abrirse
     botonMenu.style.transform = menuDesplegable.classList.contains('activo') 
         ? 'rotate(180deg)' 
         : 'rotate(0deg)';
