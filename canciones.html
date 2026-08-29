@@ -84,10 +84,13 @@
         <p class="track-title">♡ Suiza - Calle 24 ♡</p>
         <p>¿porque esta cancion?</p>
         <p>Pienso que con esta cancion comenzo todo, cuando me comenzaste a gustar cada que la escuchaba pensaba en ti y aun lo hago.</p>
+        <br><span style="display:block; margin-top:5px;">-Ian
+                
+            </span>
         <button id="btn-play-1" class="btn-play" onclick="controlarMusica(1)">▶ Reproducir </button>
     </div>
 
-    <!-- Reproductor 2: Jorge Cuellar -->
+    <!-- Reproductor 2: Jorge Cuellar AMOR DE PAPEL -->
     <audio id="cancion-2" src="music/Jorge Cuellar - Amor de papel.mp3"></audio>
 
     <div class="reproductor-box">
@@ -99,13 +102,27 @@
         <button id="btn-play-2" class="btn-play" onclick="controlarMusica(2)">▶ Reproducir </button>
     </div>
 
+    <!-- Reproductor 3: Jorge Cuellar & Ysrael Barajas - IMU -->
+    <audio id="cancion-3" src="music/Jorge Cuellar & Ysrael Barajas - IMU.mp3"></audio>
+
+    <div class="reproductor-box">
+        <p class="track-title">♡ IMU - Jorge Cuellar & Ysrael Barajas ♡</p>
+        <p>¿porque esta cancion?</p>
+        <p>Me gusta esta cancion porque me recuerda a cuando me gustabas en secreto el hecho de sentir que queria todo contigo pero sin saber si tu sentias lo mismo
+            <br><span style="display:block; margin-top:5px;">-Ian
+
+            </span>
+        </p>
+        <button id="btn-play-3" class="btn-play" onclick="controlarMusica(3)">▶ Reproducir </button>
+    </div>
+
 <script>
     function controlarMusica(numero) {
         const musica = document.getElementById('cancion-' + numero);
         const boton = document.getElementById('btn-play-' + numero);
 
-        // Pausa la otra canción automáticamente si está sonando
-        for (let i = 1; i <= 2; i++) {
+        // Actualizado a 3 para que controle y pause las 3 canciones correctamente
+        for (let i = 1; i <= 3; i++) {
             if (i !== numero) {
                 const otraMusica = document.getElementById('cancion-' + i);
                 const otroBoton = document.getElementById('btn-play-' + i);
