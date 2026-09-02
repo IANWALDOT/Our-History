@@ -158,7 +158,7 @@ header h1{
     left: -250px; /* Lo saca por completo del lado derecho de la pantalla */
     width: 150px;
     height: 100vh;
-    background-color: #766dee; /* El color rosita que ya usabas */
+    background-color: #e692ff; /* El color rosita que ya usabas */
     box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
     display: flex;
     flex-direction: column;
@@ -173,7 +173,7 @@ header h1{
 .elemento-menu{
   margin-left: 5px;
   margin-right: 5px;
-  background-color: #410d6b;
+  background-color: #ec60ff;
   border-radius: 5px;
   height: 55px;
   border: solid 1px;

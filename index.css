@@ -18,14 +18,14 @@ body {
             */
             background: linear-gradient(
                 105deg, 
-                #3e12a5, 
-                #410d6b, 
-                #4B0082, 
-                #6A0DAD, 
-                #8A2BE2, 
-                #c12de6, 
+                #ff10eb, 
+                #eb23f1, 
+                #c63ad8, 
+                #eb53c5, 
+                #f875d1, 
+                #dd8df1, 
                 #ff75ca, 
-                #3b078d
+                #f1abff
             );
             
             /* Ampliamos el tamaño a 600% para que el viaje entre los 8 colores sea suave */
@@ -207,6 +207,8 @@ header h1{
   z-index: 1000;
 }
 
+
+/*CAMBIE COLOR AQUI*/
 /* Estado del menú cuando está escondido */
 .menu-navegacion {
     position: fixed;
@@ -214,7 +216,7 @@ header h1{
     left: -250px; /* Lo saca por completo del lado derecho de la pantalla */
     width: 150px;
     height: 100vh;
-    background-color: #766dee; /* El color rosita que ya usabas */
+    background-color: #e692ff; /* El color rosita que ya usabas */
     box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
     display: flex;
     flex-direction: column;
@@ -226,10 +228,11 @@ header h1{
     border-color: white;
 }
 
+/*CAMBIE COLOR AQUI*/
 .elemento-menu{
   margin-left: 5px;
   margin-right: 5px;
-  background-color: #410d6b;
+  background-color: #ec60ff;
   border-radius: 5px;
   height: 55px;
   border: solid 1px;
