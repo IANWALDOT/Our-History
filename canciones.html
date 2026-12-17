@@ -215,17 +215,20 @@ ERES MI MÁS GRANDE Y DULCE AMOR ❤️
 
 
 <script>
+    const totalCanciones = 11;
+
     function controlarMusica(numero) {
         const musica = document.getElementById('cancion-' + numero);
         const boton = document.getElementById('btn-play-' + numero);
 
-        // Cambia el 3 por 9 para que controle las 9 canciones
-        for (let i = 1; i <= 11; i++) {
+        // Pausar todas las demás canciones
+        for (let i = 1; i <= totalCanciones; i++) {
             if (i !== numero) {
                 const otraMusica = document.getElementById('cancion-' + i);
                 const otroBoton = document.getElementById('btn-play-' + i);
                 if (otraMusica && !otraMusica.paused) {
                     otraMusica.pause();
+                    otraMusica.currentTime = 0; // Reinicia la canción pausada (opcional)
                     otroBoton.innerHTML = "▶ Reproducir";
                     otroBoton.classList.remove('playing');
                 }
@@ -240,6 +243,30 @@ ERES MI MÁS GRANDE Y DULCE AMOR ❤️
             musica.pause();
             boton.innerHTML = "▶ Reproducir";
             boton.classList.remove('playing');
+        }
+    }
+
+    // Reproducción continua tipo playlist
+    for (let i = 1; i <= totalCanciones; i++) {
+        const audio = document.getElementById('cancion-' + i);
+        const boton = document.getElementById('btn-play-' + i);
+
+        if (audio) {
+            audio.addEventListener('ended', () => {
+                // Restablece el botón de la canción que terminó
+                boton.innerHTML = "▶ Reproducir";
+                boton.classList.remove('playing');
+
+                // Calcula la siguiente (si es la última, regresa a la 1)
+                const siguiente = (i < totalCanciones) ? i + 1 : 1;
+                controlarMusica(siguiente);
+
+                // Opcional: hace scroll suave hacia la nueva canción que está sonando
+                const siguienteBoton = document.getElementById('btn-play-' + siguiente);
+                if (siguienteBoton) {
+                    siguienteBoton.parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
         }
     }
 </script>
