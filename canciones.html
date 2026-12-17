@@ -101,6 +101,7 @@
         </p>
         <button id="btn-play-2" class="btn-play" onclick="controlarMusica(2)">▶ Reproducir </button>
     </div>
+    
 
     <!-- Reproductor 3: Jorge Cuellar & Ysrael Barajas - IMU -->
     <audio id="cancion-3" src="music/Jorge Cuellar & Ysrael Barajas - IMU.mp3"></audio>
@@ -145,14 +146,81 @@
         <button id="btn-play-5" class="btn-play" onclick="controlarMusica(5)">▶ Reproducir </button>
     </div>
 
+    <!-- Reproductor 6: Río Roma -->
+    <audio id="cancion-6" src="music/Río Roma - Tan Sólo un Minuto.mp3"></audio>
+    <div class="reproductor-box">
+        <p class="track-title">♡ Tan Sólo un Minuto - Río Roma ♡</p>
+        <p>¿porque esta cancion?</p>
+        <p>A tu lado mi mundo brilla ❤️✨
+            <br><span style="display:block; margin-top:5px;">-Ian</span>
+        </p>
+        <button id="btn-play-6" class="btn-play" onclick="controlarMusica(6)">▶ Reproducir </button>
+    </div>
+
+    <!-- Reproductor 7: León Larregui -->
+    <audio id="cancion-7" src="music/León Larregui - Birdie.mp3"></audio>
+    <div class="reproductor-box">
+        <p class="track-title">♡ Birdie - León Larregui ♡</p>
+        <p>¿porque esta cancion?</p>
+        <p>Todas las canciones de león me recuerdan a ti, pero está me hace recordar lo valioso que eres y serás para mí.
+ERES MI MÁS GRANDE Y DULCE AMOR ❤️
+            <br><span style="display:block; margin-top:5px;">-Ian</span>
+        </p>
+        <button id="btn-play-7" class="btn-play" onclick="controlarMusica(7)">▶ Reproducir </button>
+    </div>
+
+    <!-- Reproductor 8: Camila -->
+    <audio id="cancion-8" src="music/Camila - Todo Cambio (Official Video).mp3"></audio>
+    <div class="reproductor-box">
+        <p class="track-title">♡ Todo Cambió - Camila ♡</p>
+        <p>¿porque esta cancion?</p>
+        <p>Eres lo más importante en mi vida desde que te conocí y está canción lo dice todo
+            <br><span style="display:block; margin-top:5px;">-Ian</span>
+        </p>
+        <button id="btn-play-8" class="btn-play" onclick="controlarMusica(8)">▶ Reproducir </button>
+    </div>
+
+    <!-- Reproductor 9: Zoé -->
+    <audio id="cancion-9" src="music/Zoé - Arrullo De Estrellas.mp3"></audio>
+    <div class="reproductor-box">
+        <p class="track-title">♡ Arrullo de Estrellas - Zoé ♡</p>
+        <p>¿porque esta cancion?</p>
+        <p>Te dedico una y mil veces está canción porque eres mi TODO ❤️
+            <br><span style="display:block; margin-top:5px;">-Say</span>
+        </p>
+        <button id="btn-play-9" class="btn-play" onclick="controlarMusica(9)">▶ Reproducir </button>
+    </div>
+
+    <!-- Reproductor 10: Juanes -->
+    <audio id="cancion-10" src="music/Juanes - Es Por Ti (Official Music Video).mp3"></audio>
+    <div class="reproductor-box">
+        <p class="track-title">♡ Es por ti - Juanes ♡</p>
+        <p>¿porque esta cancion?</p>
+        <p>Solo tú eres lo que más amo en mi vida ❤️✨
+            <br><span style="display:block; margin-top:5px;">-Say</span>
+        </p>
+        <button id="btn-play-10" class="btn-play" onclick="controlarMusica(10)">▶ Reproducir </button>
+    </div>
+    
+    <!-- Reproductor 11: Cafe Tacvba -->
+    <audio id="cancion-11" src="music/Café Tacvba - Eres (Video Oficial).mp3"></audio>
+    <div class="reproductor-box">
+        <p class="track-title">♡ Eres - Café Tacvba ♡</p>
+        <p>¿porque esta cancion?</p>
+        <p>Eres y seguirás siendo lo que más amo en esta vida ❤️
+            <br><span style="display:block; margin-top:5px;">-Say</span>
+        </p>
+        <button id="btn-play-11" class="btn-play" onclick="controlarMusica(11)">▶ Reproducir </button>
+    </div>
+
 
 <script>
     function controlarMusica(numero) {
         const musica = document.getElementById('cancion-' + numero);
         const boton = document.getElementById('btn-play-' + numero);
 
-        // Actualizado a 3 para que controle y pause las 3 canciones correctamente
-        for (let i = 1; i <= 3; i++) {
+        // Cambia el 3 por 9 para que controle las 9 canciones
+        for (let i = 1; i <= 11; i++) {
             if (i !== numero) {
                 const otraMusica = document.getElementById('cancion-' + i);
                 const otroBoton = document.getElementById('btn-play-' + i);
